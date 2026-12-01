@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriSense — Smart Agriculture Agentic AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+        </svg>
+      </div>
+      <div>
+        <h1>AgriSense <span class="badge-tag">Agentic AI</span></h1>
+        <p class="subtitle">Precision Irrigation &amp; Crop Health Advisory System</p>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="console">Agent Console</button>
+      <button class="tab-btn" data-tab="prompts">Prompt Lab</button>
+      <button class="tab-btn" data-tab="memory">Farm Memory</button>
+    </nav>
+
+    <div class="status-pill" id="llmModePill">
+      <span class="pulse-dot"></span>
+      <span id="llmModeText">Connecting...</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: AGENT CONSOLE -->
+    <section id="tab-console" class="tab-panel active">
+      <div class="hero-metrics">
+        <div class="metric-card">
+          <span class="metric-label">Active Crop &amp; Stage</span>
+          <strong class="metric-value" id="metricCrop">Wheat • Tillering (45d)</strong>
+        </div>
+        <div class="metric-card water">
+          <span class="metric-label">Soil Moisture</span>
+          <strong class="metric-value" id="metricMoisture">30.0%</strong>
+        </div>
+        <div class="metric-card sun">
+          <span class="metric-label">24h Rain Forecast</span>
+          <strong class="metric-value" id="metricRain">80% (14 mm)</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Irrigation Valve</span>
+          <strong class="metric-value" id="metricValve">STANDBY</strong>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left: Field Input & Telemetry -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Field Observation &amp; Trigger</h2>
+            <span class="chip">IoT + Farmer Input</span>
+          </div>
+
+          <form id="agentForm" class="form-stack">
+            <div class="form-row">
+              <label>
+                <span>Plot ID</span>
+                <input type="text" id="plotId" value="PLOT-A1" required />
+              </label>
+              <label>
+                <span>Farmer Name</span>
+                <input type="text" id="farmerName" value="Ramesh" required />
+              </label>
+            </div>
+
+            <label>
+              <span>Observed Crop Symptom</span>
+              <input type="text" id="symptomInput" value="yellowing lower leaves" required />
+            </label>
+
+            <div class="symptom-chips">
+              <button type="button" class="quick-chip" data-symptom="yellowing lower leaves">Yellowing lower leaves</button>
+              <button type="button" class="quick-chip" data-symptom="brown rust spots">Brown rust spots</button>
+              <button type="button" class="quick-chip" data-symptom="wilting">Crop wilting</button>
+            </div>
+
+            <button type="submit" class="btn-primary" id="runAgentBtn">
+              Run AgriSense Agent Cycle
+            </button>
+          </form>
+
+          <div class="divider"></div>
+
+          <div class="card-header">
+            <h3>Human-in-the-Loop Feedback</h3>
+            <span class="chip amber">Updates Long-Term Memory</span>
+          </div>
+          <form id="feedbackForm" class="form-stack">
+            <label>
+              <span>Field Outcome Notes</span>
+              <input type="text" id="feedbackNotes" placeholder="e.g., Skipped irrigation; rain occurred next morning." />
+            </label>
+            <div class="feedback-actions">
+              <label class="checkbox-label">
+                <input type="checkbox" id="feedbackConfirmed" checked />
+                <span>Farmer followed advisory</span>
+              </label>
+              <button type="submit" class="btn-secondary" id="saveFeedbackBtn">Save Feedback</button>
+            </div>
+            <p class="status-msg" id="feedbackStatus"></p>
+          </form>
+        </div>
+
+        <!-- Right: Agentic Reasoning, Plan & Advisory -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Agentic Reasoning &amp; Action Pipeline</h2>
+            <span class="chip green" id="pipelineStatus">Ready</span>
+          </div>
+
+          <div class="pipeline-section">
+            <div class="reasoning-box" id="reasoningBox">
+              <p class="muted">Click <strong>Run AgriSense Agent Cycle</strong> to watch Perception, Reasoning, Planning, and Tool Actions execute in real time.</p>
+            </div>
+
+            <h3>Planned Tool Execution</h3>
+            <ul class="steps-list" id="stepsList">
+              <li class="step-item muted">No plan executed yet.</li>
+            </ul>
+
+            <h3>Generated Farmer Advisory</h3>
+            <pre class="advisory-box" id="advisoryBox">Awaiting agent cycle...</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PROMPT ENGINEERING LAB -->
+    <section id="tab-prompts" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Prompt Engineering Experimentation Lab</h2>
+            <p class="muted">Compare Zero-Shot, Role-Based, and Structured prompting on the 45-day wheat scenario.</p>
+          </div>
+          <button class="btn-primary" id="runPromptsBtn">Run 3-Prompt Comparison</button>
+        </div>
+
+        <div class="prompt-grid" id="promptGrid">
+          <div class="prompt-card">
+            <div class="prompt-card-head">
+              <h3>1. Zero-Shot Prompt</h3>
+              <span class="chip">Baseline</span>
+            </div>
+            <p class="prompt-text" id="promptZero">Click "Run 3-Prompt Comparison" to load and execute.</p>
+            <div class="prompt-output" id="outputZero">—</div>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-head">
+              <h3>2. Role-Based Prompt</h3>
+              <span class="chip amber">Persona</span>
+            </div>
+            <p class="prompt-text" id="promptRole">Click "Run 3-Prompt Comparison" to load and execute.</p>
+            <div class="prompt-output" id="outputRole">—</div>
+          </div>
+
+          <div class="prompt-card featured">
+            <div class="prompt-card-head">
+              <h3>3. Structured Prompt</h3>
+              <span class="chip green">Best Practicality</span>
+            </div>
+            <p class="prompt-text" id="promptStructured">Click "Run 3-Prompt Comparison" to load and execute.</p>
+            <div class="prompt-output" id="outputStructured">—</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FARM MEMORY -->
+    <section id="tab-memory" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>Long-Term Plot Profile</h2>
+            <span class="chip green">Persistent JSON</span>
+          </div>
+          <pre class="advisory-box" id="plotHistoryBox">Loading...</pre>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Farmer Feedback History</h2>
+            <span class="chip amber">Closed-Loop Learning</span>
+          </div>
+          <ul class="steps-list" id="feedbackHistoryList">
+            <li class="step-item muted">Loading feedback records...</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
