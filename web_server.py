@@ -41,6 +41,10 @@ class AgriSenseHandler(SimpleHTTPRequestHandler):
         return json.loads(raw)
 
     def do_GET(self) -> None:
+        if self.path == "/favicon.ico":
+            self.send_response(HTTPStatus.NO_CONTENT)
+            self.end_headers()
+            return
         if self.path == "/api/state":
             self._send_json(
                 {
@@ -66,8 +70,13 @@ class AgriSenseHandler(SimpleHTTPRequestHandler):
         super().do_GET()
 
     def do_POST(self) -> None:
-        if self.path == "/api/run-cycle":
+        try:
             data = self._read_json_body()
+        except json.JSONDecodeError:
+            self._send_json({"error": "Invalid JSON body"}, status=HTTPStatus.BAD_REQUEST)
+            return
+
+        if self.path == "/api/run-cycle":
             plot_id = str(data.get("plot_id") or "PLOT-A1").strip()
             farmer_name = str(data.get("farmer_name") or "Ramesh").strip()
             symptom = str(data.get("symptom") or "yellowing lower leaves").strip()
@@ -86,7 +95,6 @@ class AgriSenseHandler(SimpleHTTPRequestHandler):
             return
 
         if self.path == "/api/feedback":
-            data = self._read_json_body()
             record = AGENT.collect_feedback(
                 plot_id=str(data.get("plot_id") or "PLOT-A1"),
                 recommendation=str(data.get("recommendation") or ""),
