@@ -2,7 +2,33 @@
 
 An autonomous, goal-oriented **Smart Agriculture AI Agent** built for **Learner-Centric Activity (LCA) – Unit I**.
 
-## Features
-- **Agentic AI Architecture**: Modular implementation of **Reasoning**, **Planning**, **Memory** (short-term & long-term), **Actions/Tools**, **LLM Integration** (with offline deterministic fallback + optional Gemini/OpenAI API support), and **User Interaction & Feedback**.
-- **Prompt Engineering Experimentation**: Built-in runner comparing **Zero-Shot**, **Role-Based**, and **Structured** prompting techniques.
-- **Complete Report Template**: Ready-to-customize 4–6 page report in `docs/LCA_Unit1_Report.md` (with HTML/PDF export support).
+## Project Structure
+- `agrisense/` — Core Agentic AI modules (`agent.py`, `memory.py`, `tools.py`, `llm_client.py`, `models.py`)
+- `prompts/prompt_experiments.py` — Runner comparing **Zero-Shot**, **Role-Based**, and **Structured** prompts
+- `main.py` — End-to-end demo and interactive CLI
+- `tests/test_agent.py` — Automated unit tests
+- `docs/LCA_Unit1_Report.md` — Complete 4–6 page report template (add your Name, Reg. No., Class, Course Code, and output screenshots)
+
+## Quick Start
+
+Run the end-to-end agent demo:
+```bash
+python main.py
+```
+
+Run the interactive CLI:
+```bash
+python main.py --interactive
+```
+
+Run the 3 prompt engineering experiments:
+```bash
+python -m prompts.prompt_experiments
+```
+
+Run unit tests:
+```bash
+python -m unittest discover -s tests -v
+```
+
+*(Optional)* Set `GEMINI_API_KEY` in your environment to use live Gemini API responses instead of the built-in offline simulation.
