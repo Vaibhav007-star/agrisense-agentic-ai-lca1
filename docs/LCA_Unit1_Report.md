@@ -5,10 +5,10 @@
 
 | Student Detail | Value |
 | :--- | :--- |
-| **Name** | `[YOUR FULL NAME]` |
-| **Registration Number** | `[YOUR REGISTRATION NUMBER]` |
+| **Name** | Vaibhav |
+| **Registration Number** | 24215227 |
 | **Class** | `[YOUR CLASS / SECTION]` |
-| **Course Code & Title** | `[YOUR COURSE CODE & TITLE]` |
+| **Course Code & Title** | `[COURSE CODE]` — Agentic AI |
 | **GitHub Repository** | https://github.com/Vaibhav007-star/agrisense-agentic-ai-lca1 |
 
 ---
