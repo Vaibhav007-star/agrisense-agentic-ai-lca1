@@ -5,6 +5,8 @@ An autonomous, goal-oriented **Smart Agriculture AI Agent** built for **Learner-
 ## Project Structure
 - `agrisense/` — Core Agentic AI modules (`agent.py`, `memory.py`, `tools.py`, `llm_client.py`, `models.py`)
 - `web/` & `web_server.py` — Precision Agriculture themed interactive web dashboard
+- `AgriSense_Agent_Experiments.ipynb` — Executed Jupyter notebook loading `GEMINI_API_KEY` from `.env`
+- `.env.example` — Template for optional `GEMINI_API_KEY` configuration
 - `prompts/prompt_experiments.py` — Runner comparing **Zero-Shot**, **Role-Based**, and **Structured** prompts
 - `main.py` — End-to-end demo and interactive CLI
 - `tests/test_agent.py` — Automated unit tests

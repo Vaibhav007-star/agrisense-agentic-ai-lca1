@@ -23,6 +23,13 @@
       "recommendation": "[AgriSense Advisory - PLOT-A1]\n1. Likely Cause: Early Nitrogen (N) deficiency or mild root-zone waterlogging\n2. Irrigation: Skip irrigation: soil moisture is 30.0% and rain probability is 80% (14.0 mm).\n3. Action Today: Apply vermicompost tea or neem-coated urea split dose only after checking soil moisture.\n4. Follow-up: Do not over-irrigate if rain is expected within 24 hours. Re-check leaves in 48 hours.",
       "farmer_confirmed": true,
       "outcome_notes": "Farmer skipped irrigation; light rain occurred next morning."
+    },
+    {
+      "timestamp": "2026-12-03T21:19:02",
+      "plot_id": "PLOT-A1",
+      "recommendation": "[AgriSense Advisory - PLOT-A1]\n1. Likely Cause: Early Nitrogen (N) deficiency or mild root-zone waterlogging\n2. Irrigation: Skip irrigation: soil moisture is 30.0% and rain probability is 80% (14.0 mm).\n3. Action Today: Apply vermicompost tea or neem-coated urea split dose only after checking soil moisture.\n4. Follow-up: Do not over-irrigate if rain is expected within 24 hours. Re-check leaves in 48 hours.",
+      "farmer_confirmed": true,
+      "outcome_notes": "Verified via Jupyter Notebook; skipped irrigation before light rain."
     }
   ]
 }
